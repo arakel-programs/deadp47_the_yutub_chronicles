@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://bu7pq77psvo2t"]
+
+[ext_resource type="PackedScene" uid="uid://duey6o6xydq06" path="res://scenes/player/Player.tscn" id="1_iwrjm"]
+[ext_resource type="Script" uid="uid://clva23h1dcjli" path="res://scripts/world/door_transition.gd" id="2_4uogd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xx7p3"]
+size = Vector2(100, 70)
+
+[node name="LowerInternet" type="Node2D" unique_id=631304505]
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1910084989]
+
+[node name="GroundPlaceholder" type="Polygon2D" parent="Ground" unique_id=354363984]
+color = Color(0.20392157, 0.20392157, 0.22745098, 1)
+polygon = PackedVector2Array(0, 0, 2000, 0, 2000, 1200, 0, 1200)
+
+[node name="HorizontalSidewalkTop" type="Polygon2D" parent="Ground" unique_id=341901919]
+color = Color(0.28235295, 0.2627451, 0.2901961, 1)
+polygon = PackedVector2Array(0, 600, 850, 600, 850, 650, 0, 650)
+
+[node name="HorizontalSidewalkBottom" type="Polygon2D" parent="Ground" unique_id=537410120]
+color = Color(0.28235295, 0.2627451, 0.2901961, 1)
+polygon = PackedVector2Array(0, 900, 850, 900, 850, 950, 0, 950)
+
+[node name="HorizontalSidewalkTopRight" type="Polygon2D" parent="Ground" unique_id=789800120]
+color = Color(0.28235295, 0.2627451, 0.2901961, 1)
+polygon = PackedVector2Array(1100, 600, 2000, 600, 2000, 650, 1100, 650)
+uv = PackedVector2Array(292, -34)
+
+[node name="HorizontalSidewalkBottomRight" type="Polygon2D" parent="Ground" unique_id=1487139528]
+color = Color(0.28235295, 0.2627451, 0.2901961, 1)
+polygon = PackedVector2Array(1100, 900, 2000, 900, 2000, 950, 1100, 950)
+
+[node name="VerticalSidewalkLeftTop" type="Polygon2D" parent="Ground" unique_id=1971088587]
+color = Color(0.28235295, 0.2627451, 0.2901961, 1)
+polygon = PackedVector2Array(800, 0, 850, 0, 850, 600, 800, 600)
+
+[node name="VerticalSidewalkRightTop" type="Polygon2D" parent="Ground" unique_id=564028596]
+color = Color(0.28235295, 0.2627451, 0.2901961, 1)
+polygon = PackedVector2Array(1100, 0, 1150, 0, 1150, 600, 1100, 600)
+
+[node name="VerticalSidewalkLeftBottom" type="Polygon2D" parent="Ground" unique_id=1982226166]
+color = Color(0.28235295, 0.2627451, 0.2901961, 1)
+polygon = PackedVector2Array(800, 950, 850, 950, 850, 1200, 800, 1200)
+
+[node name="VerticalSidewalkRightBottom" type="Polygon2D" parent="Ground" unique_id=2013909558]
+color = Color(0.28235295, 0.2627451, 0.2901961, 1)
+polygon = PackedVector2Array(1100, 950, 1150, 950, 1150, 1200, 1100, 1200)
+
+[node name="Roads" type="TileMapLayer" parent="." unique_id=1953640424]
+z_index = 1
+
+[node name="RoadPlaceholder" type="Polygon2D" parent="Roads" unique_id=1936379138]
+color = Color(0.14509805, 0.14509805, 0.16862746, 1)
+polygon = PackedVector2Array(0, 650, 2000, 650, 2000, 900, 0, 900)
+
+[node name="VerticalRoad" type="Polygon2D" parent="Roads" unique_id=1522352337]
+color = Color(0.14509805, 0.14509805, 0.16862746, 1)
+polygon = PackedVector2Array(850, 0, 1100, 0, 1100, 1200, 850, 1200)
+
+[node name="Decorations" type="Node2D" parent="." unique_id=2003442613]
+z_index = 6
+
+[node name="YSort" type="Node2D" parent="." unique_id=2063071534]
+z_index = 3
+y_sort_enabled = true
+
+[node name="Buildings" type="Node2D" parent="YSort" unique_id=690952613]
+z_index = 5
+
+[node name="PawnShopPlaceholderBarPlaceholder" type="StaticBody2D" parent="YSort/Buildings" unique_id=135261573]
+
+[node name="Polygon" type="Polygon2D" parent="YSort/Buildings/PawnShopPlaceholderBarPlaceholder" unique_id=2142279033]
+position = Vector2(300, 350)
+color = Color(0.34901962, 0.26666668, 0.23529412, 1)
+polygon = PackedVector2Array(0, 0, 130, 0, 130, 180, 0, 180)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="YSort/Buildings/PawnShopPlaceholderBarPlaceholder" unique_id=813491263]
+position = Vector2(300, 350)
+polygon = PackedVector2Array(0, 0, 130, 0, 130, 150, 0, 150)
+
+[node name="BarPlaceholder2" type="StaticBody2D" parent="YSort/Buildings" unique_id=1150402225]
+
+[node name="Polygon" type="Polygon2D" parent="YSort/Buildings/BarPlaceholder2" unique_id=1221221238]
+position = Vector2(550, 350)
+color = Color(0.25882354, 0.2, 0.26666668, 1)
+polygon = PackedVector2Array(0, 0, 130, 0, 130, 180, 0, 180)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="YSort/Buildings/BarPlaceholder2" unique_id=2004210840]
+position = Vector2(550, 350)
+polygon = PackedVector2Array(0, 0, 130, 0, 130, 150, 0, 150)
+
+[node name="NPCs" type="Node2D" parent="YSort" unique_id=1643201028]
+z_index = 7
+
+[node name="Player" parent="YSort" unique_id=1910426990 instance=ExtResource("1_iwrjm")]
+z_index = 10
+position = Vector2(1000, 600)
+
+[node name="PawnShopDoor" type="Area2D" parent="YSort" unique_id=491573305]
+position = Vector2(615, 600)
+script = ExtResource("2_4uogd")
+target_scene_path = "uid://f4vdscipyxde"
+target_spawn_position = Vector2(570, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/PawnShopDoor" unique_id=775124611 groups=["player"]]
+shape = SubResource("RectangleShape2D_xx7p3")
+
+[node name="Prompt" type="Label" parent="YSort/PawnShopDoor" unique_id=1112213849]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Enter Pawn Shop"
+horizontal_alignment = 1
+
+[node name="BavarskayaBarDoor" type="Area2D" parent="YSort" unique_id=1406839340]
+position = Vector2(365, 600)
+script = ExtResource("2_4uogd")
+target_scene_path = "uid://x47aqqn6v2or"
+target_spawn_position = Vector2(300, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/BavarskayaBarDoor" unique_id=896689971 groups=["player"]]
+shape = SubResource("RectangleShape2D_xx7p3")
+
+[node name="Prompt" type="Label" parent="YSort/BavarskayaBarDoor" unique_id=2018681549]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Enter Pawn Shop"
+horizontal_alignment = 1
+vertical_alignment = 1

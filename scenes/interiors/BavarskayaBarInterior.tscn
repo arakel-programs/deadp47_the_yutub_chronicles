@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://x47aqqn6v2or"]
+
+[ext_resource type="PackedScene" uid="uid://duey6o6xydq06" path="res://scenes/player/Player.tscn" id="1_sv7qf"]
+[ext_resource type="Script" uid="uid://clva23h1dcjli" path="res://scripts/world/door_transition.gd" id="2_o7012"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5s3mc"]
+
+[node name="BavarskayaBarInterior" type="Node2D" unique_id=2007414462]
+
+[node name="Ground" type="Node2D" parent="." unique_id=2082861721]
+
+[node name="FloorPlaceholder" type="Polygon2D" parent="Ground" unique_id=244920444]
+color = Color(0.22260565, 0.31840828, 0.3213168, 1)
+polygon = PackedVector2Array(0, 0, 1000, 0, 1000, 700, 0, 700)
+
+[node name="Walls" type="Node2D" parent="." unique_id=1214031788]
+
+[node name="Furniture" type="Node2D" parent="." unique_id=1628675952]
+
+[node name="Decorations" type="Node2D" parent="." unique_id=117552626]
+
+[node name="NPCs" type="Node2D" parent="." unique_id=230973175]
+
+[node name="Player" parent="." unique_id=1910426990 instance=ExtResource("1_sv7qf")]
+position = Vector2(500, 570)
+
+[node name="ExitDoor" type="Area2D" parent="." unique_id=196184878]
+position = Vector2(500, 680)
+script = ExtResource("2_o7012")
+target_scene_path = "uid://bu7pq77psvo2t"
+target_spawn_position = Vector2(300, 680)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor" unique_id=1896565771]
+shape = SubResource("RectangleShape2D_5s3mc")
+
+[node name="Prompt" type="Label" parent="ExitDoor" unique_id=607195730]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Exit Bavarskaya Bar"
+horizontal_alignment = 1

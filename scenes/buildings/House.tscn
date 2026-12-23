@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cw05my6jh330v"]
+
+[ext_resource type="Texture2D" uid="uid://dmp2p0ad1j6hs" path="res://assets/sprites/buildings/houses/house_red_roof.png" id="1_4m68r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4m68r"]
+size = Vector2(160, 60)
+
+[node name="House" type="Node2D" unique_id=821756922]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2140058128]
+texture_filter = 1
+position = Vector2(0, -128)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_4m68r")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=725321419]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1059592524]
+position = Vector2(0, -85)
+shape = SubResource("RectangleShape2D_4m68r")
